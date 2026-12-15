@@ -19,7 +19,7 @@ html{scroll-behavior:smooth}
 #pnav .pn-in::-webkit-scrollbar{display:none}
 #pnav a{flex:none;white-space:nowrap;color:#fff;text-decoration:none;font-size:13px;font-weight:700;line-height:1;padding:8px 12px;border-radius:999px;border:1px solid #ffffff44;min-height:32px;display:flex;align-items:center}
 #pnav a.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-#sec-map,#stay,#checklist,#gear,#souvenir{scroll-margin-top:52px}
+#sec-map,#stay,#favs,#checklist,#gear,#souvenir{scroll-margin-top:52px}
 .finder{position:fixed;inset:0;background:var(--cream);z-index:30;overflow:auto;padding:12px;display:none}.finder.open{display:block}.finder .in{max-width:620px;margin:0 auto}
 .finder .top{display:flex;gap:8px;position:sticky;top:0;background:var(--cream);padding-bottom:8px}.finder input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border:2px solid var(--navy);border-radius:10px}
 .finder .top button{flex:none;border:1px solid #ccd;background:#fff;border-radius:10px;font-size:14px;padding:0 12px}
@@ -104,6 +104,12 @@ html{scroll-behavior:smooth}
 .cl .clr{display:block;width:100%;min-height:44px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
 .cl .clrec{margin-top:8px;background:var(--navy);color:#fff}
 .cl ul:empty{min-height:8px}
+.fvs li{padding:2px 0}.fvs .fvn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:none;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:44px;padding:4px 0;justify-content:center}
+.fvs .fvn b{font-size:14px;overflow-wrap:anywhere}.fvs .fvn small{color:#667;font-size:11.5px}
+.fvs .fvw{flex:none;min-width:52px;text-align:right;font-weight:800;font-size:15px;padding:0 4px}
+.fvs .fvb{flex:none;width:36px;height:44px;border:none;background:none;font-size:15px;color:var(--navy);cursor:pointer;padding:0}.fvs .fvb:disabled{opacity:.25}
+.fvs .fvb.x{color:var(--gold);font-size:20px}
+.fv{position:absolute;left:-5px;top:-7px;font-size:11px;line-height:1;color:var(--gold);text-shadow:0 0 2px #14213d,0 0 2px #14213d,0 0 1px #14213d;pointer-events:none}
 .cl .cln{display:block;color:#667;font-size:11px;margin-top:6px}
 .sv li{align-items:center;padding:6px 0}.sv li.on .svf input{text-decoration:line-through;color:#9aa}
 .sv .svc{flex:none;display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;padding:0;cursor:pointer}
@@ -150,9 +156,24 @@ html{scroll-behavior:smooth}
 #howto{margin:14px 0 0;font-size:12.5px;color:#445}#howto summary{cursor:pointer;color:#667}
 #howto .hw{padding:4px 2px 8px;line-height:1.7;color:#334}#howto h3{margin:10px 0 2px;font-size:13px;color:var(--navy)}#howto p,#howto ol,#howto ul{margin:2px 0;padding-left:0}#howto ol,#howto ul{padding-left:20px}
 footer{font-size:11px;color:#667;line-height:1.7;margin-top:12px}footer a{color:#667}
+/* あなただけのプラン（?plan=）：planパラメータがあるときだけ表示 */
+.planbar{background:var(--gold);color:var(--navy);padding:9px 12px;text-align:center;line-height:1.5;overflow-wrap:anywhere}
+.planbar b{font-size:16px}.planbar small{display:block;font-size:12px;font-weight:600}
+.pbadge{position:absolute;left:-9px;top:-11px;min-width:18px;height:18px;border-radius:9px;background:#e0245e;color:#fff;font-size:11px;font-weight:800;padding:0 4px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5);line-height:1;box-sizing:border-box;pointer-events:none;white-space:nowrap}
+.pin.inplan{z-index:7!important}
+.planlist{margin:14px 0 0;background:#fff;border-radius:12px;padding:10px 10px 12px;overflow:hidden}
+.planlist h3{margin:0 0 4px;font-size:15px;color:var(--navy);overflow-wrap:anywhere}.planlist .pl-s{font-size:12px;color:#556;margin:0 0 8px;line-height:1.6}
+.planlist .pl-back{display:block;margin:0 0 8px;padding:7px 10px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;font-size:13px}
+.pl-row{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:#f6f7fb;border:2px solid transparent;border-radius:10px;padding:8px;margin:0 0 6px;font:inherit;color:var(--ink);cursor:pointer;box-sizing:border-box}
+.pl-row.on{border-color:#e0245e;background:#fff0f5}
+.pl-n{flex:none;width:24px;height:24px;border-radius:12px;background:#e0245e;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.pl-t{flex:none;width:44px;font-weight:800;color:var(--navy);font-size:14px;padding-top:2px}
+.pl-m{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}.pl-m b{display:block;font-size:14px}.pl-m small{display:block;color:#445;font-size:12px}
+.pl-w{flex:none;min-width:52px;text-align:center;font-size:12px;font-weight:800;border-radius:8px;padding:3px 4px;color:#fff;background:#aab}
 </style></head><body>
 <header><h1>🕒 まちどけいマップ<small>非公式の地図です</small></h1><p class="pitch">1時間ごとの待ち時間予想を、地図でひと目で。毎日答え合わせして、的中率も公開しています</p></header>
-<nav id="pnav" aria-label="ページ内ナビ"><div class="pn-in"><a href="#sec-map" data-t="sec-map">地図</a><a href="#stay" data-t="stay">ホテル</a><a href="#checklist" data-t="checklist">持ち物チェック</a><a href="#gear" data-t="gear">おすすめ持ち物</a><a href="#souvenir" data-t="souvenir">お土産リスト</a></div></nav>
+<nav id="pnav" aria-label="ページ内ナビ"><div class="pn-in"><a href="#sec-map" data-t="sec-map">地図</a><a href="#stay" data-t="stay">ホテル</a><a href="#favs" data-t="favs">お気に入り</a><a href="#checklist" data-t="checklist">持ち物チェック</a><a href="#gear" data-t="gear">おすすめ持ち物</a><a href="#souvenir" data-t="souvenir">お土産リスト</a></div></nav>
+<div class="planbar" id="planbar" style="display:none"></div>
 <main>
 <div class="tabs" id="sec-map"><button data-p="TDL" class="on">ランド</button><button data-p="TDS">シー</button><button id="find" class="find" aria-label="施設を検索・お気に入り">🔍 探す</button></div>
 <div class="chips" id="chips">
@@ -180,7 +201,13 @@ footer{font-size:11px;color:#667;line-height:1.7;margin-top:12px}footer a{color:
 <div class="legend">ピンの数字＝その時間の待ち時間の予想（分）。「–」は予想なし、「休」は休止・工事中、紫のふち（拡大すると右上の「P」）はプレミアアクセス（DPA）対象。レストランの薄いピンはその時間は閉まっている店。店の名前は重ならない分だけ出し、拡大すると増えます（全店は地図の下の一覧から）<br>
  <span><i style="background:var(--g);border-radius:50%"></i>20分以下</span> <span><i style="background:var(--y);border-radius:50%"></i>45分以下</span> <span><i style="background:var(--r);border-radius:50%"></i>それ以上</span>
  <span><i style="background:var(--food)"></i>レストラン</span> <span><i style="background:var(--shop)"></i>ショップ</span></div>
+<section class="planlist" id="planlist" style="display:none" aria-label="あなただけのプラン"></section>
 <section class="stay" id="stay" style="display:none" aria-label="泊まる場所（PR）"></section>
+<section class="cl fvs" id="favs" aria-label="お気に入りアトラクション"><h3>★ お気に入りアトラクション</h3>
+<div class="clp" id="fv-sub" aria-live="polite"></div>
+<ul id="fv-list"></ul>
+<small class="cln">お気に入りはこの端末のブラウザに保存されます（ランド・シーまとめて表示）</small>
+</section>
 <section class="cl" id="checklist" aria-label="持ち物チェックリスト"><h3>持ち物チェックリスト</h3>
 <div class="clp" id="clp" aria-live="polite"></div>
 <div class="clb"><h4>前日までに入れるもの</h4><ul id="cl-pre"></ul></div>
@@ -321,14 +348,63 @@ for(const d in BYD)Object.assign(BYD[d],{tier:"いつもの予想",none:null,nk:
     if(f.none){delete q.wait;delete q.hrs;if(q.closed==="rest")delete q.closed}
     for(const k in q)if(q[k]===null)delete q[k];return q}).concat(((f.pdiff||{})[pk]||[]).filter(q=>q.kind==="show"))}
   BYD[d]={day:d,wd:f.wd,weather:f.weather||null,hw:f.hw||null,shows:f.shows||{TDL:[],TDS:[]},parks,tier:f.tier,none:f.none||null,nk:f.nonekind||null,weak:false,made:f.made}}}
-const DAYS=[...new Set([...Object.keys(BYD),...Object.keys(NOD)])].filter(d=>d>=NOW).sort();
+// ===== あなただけのプラン（?plan=）。プランの中身はURLに入っている（JSON→UTF-8→base64url）。読めなければ何もせず通常表示 =====
+const PLAN=(()=>{try{const s=new URLSearchParams(location.search).get("plan");if(!s||s.length>20000)return null;
+ const t=s.replace(/-/g,"+").replace(/_/g,"/").replace(/=+$/,""),b=atob(t.padEnd(Math.ceil(t.length/4)*4,"=")),
+  j=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0))));
+ if(!j||j.v!==1||!Array.isArray(j.items)||!/^\d{4}-\d{2}-\d{2}$/.test(j.date||"")||isNaN(new Date(j.date+"T12:00")))return null;
+ const pk={land:"TDL",sea:"TDS",TDL:"TDL",TDS:"TDS"}[j.park];if(!pk)return null;
+ const items=j.items.slice(0,60).filter(x=>x&&typeof x==="object"&&x.id!=null).map(x=>({id:String(x.id),time:/^\d{1,2}:\d{2}$/.test(String(x.time||""))?String(x.time):"",note:String(x.note==null?"":x.note).slice(0,200)}));
+ if(!items.length)return null;
+ return{name:typeof j.name==="string"?j.name.trim().slice(0,30):"",date:j.date,pk,items}}catch(e){return null}})();
+if(PLAN){
+ // プランの日の予想がページに無い（過去・範囲外）ときは「予想なし」の日として足す（待ち時間は「-」）
+ if(!BYD[PLAN.date]){const P0=(BYD[D.day]||D).parks,parks={};
+  for(const pk in P0)parks[pk]=P0[pk].filter(p=>p.kind!=="show").map(p=>{const q=Object.assign({},p);delete q.wait;delete q.hrs;if(q.closed==="rest")delete q.closed;return q});
+  BYD[PLAN.date]={day:PLAN.date,wd:"日月火水木金土"[new Date(PLAN.date+"T12:00").getDay()],weather:null,hw:null,shows:{TDL:[],TDS:[]},parks,tier:"予想なし",none:"この日の予想は、この地図にまだ入っていません",nk:"pending",weak:false,made:null}}
+ const h0=parseInt(PLAN.items[0].time,10);if(h0>=9&&h0<=20)hour=h0}
+const PLAN_PARK={TDL:"ランド",TDS:"シー"};
+const planFind=(pins,it)=>pins.find(p=>p.kind==="ride"&&String(p.no)===it.id)||pins.find(p=>p.kind==="ride"&&p.name===it.id);
+const planOn=()=>!!PLAN&&park===PLAN.pk&&D.day===PLAN.date;
+function planMap(){const m=new Map();if(!PLAN||!planOn())return m;PLAN.items.forEach((it,i)=>{const p=planFind(D.parks[PLAN.pk],it);if(p){if(!m.has(p.no))m.set(p.no,[]);m.get(p.no).push(i+1)}});return m}
+let PLKEY="";
+function renderPlan(){if(!PLAN)return;const el=$("planlist"),on0=planOn(),key=park+"|"+D.day+"|"+(sel?sel.no:"");if(key===PLKEY)return;PLKEY=key;
+ const pins=BYD[PLAN.date].parks[PLAN.pk],none=!!BYD[PLAN.date].none;el.textContent="";el.style.display="";
+ const h3=document.createElement("h3");h3.textContent="プラン一覧（"+PLAN.items.length+"件）";el.appendChild(h3);
+ const s1=document.createElement("p");s1.className="pl-s";s1.textContent="行を押すと、地図のピンが強調されます。待ち時間は、その時刻の予想（目安）です。"+(none?"この日は予想がないため、待ち時間は「-」です。":"");el.appendChild(s1);
+ if(!on0){const b=document.createElement("button");b.type="button";b.className="pl-back";b.textContent="プランの日・パーク（"+planLabel()+"）の地図に戻す";b.onclick=()=>planGo(null);el.appendChild(b)}
+ PLAN.items.forEach((it,i)=>{const p=planFind(pins,it),cur=p&&sel&&sel.no===p.no&&on0,h=parseInt(it.time,10),w=p&&!p.closed&&p.wait&&h>=0?p.wait[h]:null;
+  const r=document.createElement("button");r.type="button";r.className="pl-row"+(cur?" on":"");
+  const n=document.createElement("span");n.className="pl-n";n.textContent=i+1;
+  const t=document.createElement("span");t.className="pl-t";t.textContent=it.time||"-";
+  const m=document.createElement("span");m.className="pl-m";const nm=document.createElement("b");nm.textContent=p?p.name.replace(/（(.*?)）/,"（$1乗り場）"):"（地図にない施設）";m.appendChild(nm);
+  if(it.note){const sm=document.createElement("small");sm.textContent=it.note;m.appendChild(sm)}
+  const x=document.createElement("span");x.className="pl-w";x.textContent=w?"約"+w[0]+"分":p&&p.closed?"休止":"-";if(w)x.style.background=col(w[0]);
+  r.append(n,t,m,x);r.onclick=()=>planGo(p?it:null);el.appendChild(r)})}
+const planLabel=()=>PLAN.date.replace(/^\d+-0?(\d+)-0?(\d+)$/,"$1月$2日")+"・"+PLAN_PARK[PLAN.pk];
+// プランの日・パークに合わせてから、その行のピンを選ぶ
+function planGo(it){if(!PLAN)return;
+ if(park!==PLAN.pk)document.querySelector('.tabs button[data-p="'+PLAN.pk+'"]').click();
+ if(D.day!==PLAN.date){$("dsel").value=PLAN.date;$("dsel").onchange({target:$("dsel")})}
+ if(!on.has("ride"))document.querySelector('#chips button[data-k="ride"]').click();
+ if(flt)document.querySelector('#sub button[data-f=""]').click();
+ PLKEY="";
+ if(!it){draw();return}
+ const p=planFind(D.parks[PLAN.pk],it);if(!p){draw();return}
+ const h=parseInt(it.time,10);if(h>=9&&h<=20){hour=h;$("hr").value=h;hourUI()}
+ go(p)}
+if(PLAN){const bar=$("planbar");
+ const b=document.createElement("b");b.textContent=(PLAN.name?PLAN.name+"の":"あなただけの")+"プラン";
+ bar.append(b,"（"+planLabel()+"）");
+ const sm=document.createElement("small");sm.textContent="このページをブックマークすると、当日そのまま使えます";bar.appendChild(sm);bar.style.display=""}
+const DAYS=[...new Set([...Object.keys(BYD),...Object.keys(NOD)])].filter(d=>d>=NOW||(PLAN&&d===PLAN.date)).sort();
 function dayLabels(){$("dt").textContent=md(D.day);$("day").innerHTML=md(D.day)+(D.none?" は予想なし":" の予想・"+(D.tier||"いつもの予想"))+" <small>非公式・過去の記録からの目安</small>";
  const miss=DAYS.filter(d=>NOD[d]);$("dnote").innerHTML=miss.map(d=>`${md(d)}は予想なし。${NOD[d]}`).join("<br>")+
   (D.none?(miss.length?"<br>":"")+`${md(D.day)}は予想なし。${D.none}。${D.nk==="pending"||D.nk==="error"?"":"近づいたら（2日前の夜から）いつもの予想が入ります"}`:"")+
   (DAYS.length?"":"この先の日の予想がまだ入っていません。毎晩更新されるので、少しあとで開き直してください")}
 $("dsel").innerHTML=DAYS.map(d=>`<option value="${d}"${NOD[d]?" disabled":""}>${md(d)}${NOD[d]||(BYD[d]&&BYD[d].none)?" なし":BYD[d]&&BYD[d].tier==="やや粗い予想"?" 粗":BYD[d]&&BYD[d].tier==="大まかな傾向のみ"?" 傾向":""}</option>`).join("")||`<option>${md(D.day)}</option>`;
 const QS=new URLSearchParams(location.search),QD=QS.get("d"),QP=QS.get("p");   // ?d=2026-12-19&p=TDS でその日・そのパークを開く
-{const first=QD&&BYD[QD]&&QD>=NOW?QD:BYD[D.day]&&D.day>=NOW?D.day:DAYS.find(d=>BYD[d]);if(first&&first!==D.day)Object.assign(D,BYD[first]);$("dsel").value=D.day}
+{const first=PLAN?PLAN.date:QD&&BYD[QD]&&QD>=NOW?QD:BYD[D.day]&&D.day>=NOW?D.day:DAYS.find(d=>BYD[d]);if(first&&first!==D.day)Object.assign(D,BYD[first]);$("dsel").value=D.day}
 dayLabels();
 // 泊まる場所（PR）：選んだ日に遊ぶ前提で、前泊（前日チェックイン）と当日泊の日付を楽天トラベルのリンクに入れる。価格・空室は書かない
 // じゃらんnet（A8.net・2026-12-11 オーナー指示）。生成コードをそのまま入れ、飛び先に日程などは足さない。ホテルブロックの再描画で計測画像が読み直されないよう、部品は1つだけ作って差し込む
@@ -433,18 +509,21 @@ function draw(){
   Object.assign(a.style,{left:x+"%",top:y+"%",width:w+"%",height:h+"%",background:AC[park][i]});a.textContent=n;m.appendChild(a)});
  $("akey").innerHTML="<b>エリア（枠は目安）</b>"+((D.areas||{})[park]||[]).map(a=>`<span style="background:${a.col}">${a.name}</span>`).join("");
  const g=document.createElement("div");g.className="gate";const gp=(D.gate||{})[park]||[50,97];g.style.left=gp[0]+"%";g.style.top=gp[1]+"%";g.textContent="▲ 入口";m.appendChild(g);
+ const PM=planMap();
  D.parks[park].forEach(p=>{const b=document.createElement("button");b.className="pin "+p.kind+(on.has(p.kind)&&pass(p)?"":" off")+(sel===p?" sel":"");
   b.style.left=p.x+"%";b.style.top=p.y+"%";b.dataset.ox=p.x;b.dataset.oy=p.y;b.setAttribute("aria-label",p.name);
   if(p.kind==="ride"){const w=p.wait&&p.wait[hour];
    if(w){b.textContent=w[0];b.style.borderColor=col(w[0]);b.style.color="#fff";b.style.background=col(w[0])}
    else{b.textContent=p.closed?"休":"–";b.style.borderColor="#aab";b.style.color="#889"}
+   if(FAV.has(favKey(park,p))){const f=document.createElement("span");f.className="fv";f.textContent="★";b.appendChild(f)}
    if(p.dpa){b.classList.add("hasdpa");const t=document.createElement("span");t.className="dpa";t.textContent="P";b.appendChild(t)}}
   else if(p.kind==="food"&&openAt(p,hour)===false)b.classList.add("closed");
+  if(p.kind==="ride"&&PM.has(p.no)){b.classList.add("inplan");const pb=document.createElement("span");pb.className="pbadge";pb.textContent=PM.get(p.no).join("・");b.appendChild(pb)}
   if(p.kind==="baby")b.textContent="👶";if(p.kind==="show")b.textContent="🎭";if(p.kind==="wc")b.textContent="🚻";else if(p.kind==="smoke")b.textContent="🚬";
   b.onclick=()=>go(p);m.appendChild(b);
   if((p.kind==="food"||p.kind==="shop"||p.kind==="baby"||p.kind==="show"||sel===p)&&on.has(p.kind)&&pass(p)){const l=document.createElement("div");l.className="lbl";l.textContent=(p.kind==="wc"||p.kind==="smoke")?(p.near?p.near+"の近く":p.area||short(p.name)):short(p.name);
    l.style.left=p.x+"%";l.style.top=p.y+"%";l.dataset.sel=sel===p?1:"";l._pin=b;if(p.kind==="food"&&openAt(p,hour)===false)l.classList.add("closed");m.appendChild(l)}});
- fit();list();showNote();
+ fit();list();showNote();renderFav();renderPlan();
 }
 // 地図の下に全店の名前（地図に名前が出ない店も、ここから選べる）
 // ピンや一覧から施設を開く。開く前の拡大・位置を覚え、閉じたら戻す
@@ -510,8 +589,20 @@ const KINDJA={ride:"アトラクション",food:"レストラン",shop:"ショ�
 const favKey=(pk,p)=>pk+"|"+p.kind+"|"+p.name;
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("machidokei-fav")||"[]"))}catch(e){}
 function saveFav(){try{localStorage.setItem("machidokei-fav",JSON.stringify([...FAV]));return true}catch(e){return false}}
-function favButton(p){const b=document.createElement("button");const k=favKey(park,p);const set=()=>{const v=FAV.has(k);b.className="favb"+(v?" on":"");b.textContent=v?"★ お気に入りに登録中（押すと外す）":"☆ お気に入りに追加"};set();
- b.onclick=()=>{FAV.has(k)?FAV.delete(k):FAV.add(k);const ok=saveFav();set();if(!ok)b.textContent="この端末では保存できません（このページを閉じると消えます）"};return b}
+function favButton(p){const b=document.createElement("button");const k=favKey(park,p);const set=()=>{const v=FAV.has(k);b.className="favb"+(v?" on":"");b.textContent=v?"★ お気に入り登録中（押すと外す）":"☆ お気に入りに追加"};set();
+ b.onclick=()=>{FAV.has(k)?FAV.delete(k):FAV.add(k);const ok=saveFav();set();if(p.kind==="ride")draw();else renderFav();if(!ok)b.textContent="この端末では保存できません（このページを閉じると消えます）"};return b}
+// お気に入り一覧（アトラクションだけ。ランド・シーまとめて登録順。選んだ日・時刻の予想待ち時間）
+function renderFav(){const ul=$("fv-list");if(!ul)return;ul.textContent="";
+ const rows=[];for(const k of FAV){const [pk,kind,...nm]=k.split("|");if(kind!=="ride"||!D.parks[pk])continue;const name=nm.join("|");rows.push({k,pk,name,p:D.parks[pk].find(q=>q.kind==="ride"&&q.name===name)})}
+ $("fv-sub").textContent=rows.length?`${md(D.day)} ${hour}時の予想待ち時間`:"地図のピンをタップして★を付けると、ここに集まります";
+ const mv=(i,d)=>{const a=[...FAV],j=a.indexOf(rows[i].k),t=a.indexOf(rows[i+d].k);[a[j],a[t]]=[a[t],a[j]];FAV=new Set(a);saveFav();renderFav()};
+ rows.forEach((r,i)=>{const li=document.createElement("li"),w=r.p&&r.p.wait&&r.p.wait[hour];
+  const n=document.createElement("button");n.type="button";n.className="fvn";n.innerHTML="<b></b><small></small>";n.firstChild.textContent=r.name;n.lastChild.textContent=PKJA[r.pk];
+  if(r.p)n.onclick=()=>jump(r.pk,r.p);
+  const t=document.createElement("span");t.className="fvw";if(w){t.textContent=w[0]+"分";t.style.color=w[0]<=20?"var(--g)":w[0]<=45?"#a87d00":"var(--r)"}else{t.textContent=r.p&&r.p.closed?"休止":"-";t.style.color="#889"}
+  const btn=(txt,lab,cls,fn,dis)=>{const b=document.createElement("button");b.type="button";b.className="fvb "+cls;b.textContent=txt;b.setAttribute("aria-label",r.name+"を"+lab);b.disabled=!!dis;b.onclick=fn;return b};
+  li.append(n,t,btn("↑","上へ","",()=>mv(i,-1),i===0),btn("↓","下へ","",()=>mv(i,1),i===rows.length-1),btn("★","お気に入りから外す","x",()=>{FAV.delete(r.k);saveFav();draw();if(sel&&$("sheet").classList.contains("open"))show(sel)}));
+  ul.appendChild(li)})}
 // 検索の言葉：全角半角・ひらがなカタカナ・中点や空白の違いをそろえる
 const norm=t=>t.normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s・･：:！!“”"'’＆&（）()\-‐]/g,"");
 function allPins(){return ["TDL","TDS"].flatMap(pk=>D.parks[pk].map(p=>({pk,p})))}
@@ -637,7 +728,7 @@ const hlab=()=>hour+"時台"+(W&&W.hourly[hour]?" "+ic(W.hourly[hour]):"");
 $("hr").value=hour;hourUI();
 $("hr").oninput=e=>{hour=+e.target.value;hourUI();draw();if(sel)show(sel)};
 $("map").classList.add("ov");draw();setZ(1,null,null,1);
-if(QP==="TDS")document.querySelector('.tabs button[data-p="TDS"]').click();
+if(QP==="TDS"||(PLAN&&PLAN.pk==="TDS"))document.querySelector('.tabs button[data-p="TDS"]').click();
 </script><script>
 (function(){var nav=document.getElementById("pnav"),as=[].slice.call(nav.querySelectorAll("a"));
 function vis(a){var e=document.getElementById(a.dataset.t);return e&&e.style.display!=="none"}
