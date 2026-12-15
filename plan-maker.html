@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>プランURLメーカー（運営用）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans",sans-serif;background:#fff8ec;color:#1d2433;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:12px 12px 80px}h1{font-size:18px;margin:0 0 4px;color:#14213d}.sub{font-size:12px;color:#667;margin:0 0 12px}
+label{display:block;font-size:12px;font-weight:700;color:#14213d;margin:8px 0 2px}
+input,select,textarea{font:inherit;font-size:16px;padding:7px 8px;border:1px solid #ccd;border-radius:8px;background:#fff;min-width:0;max-width:100%}
+.top input,.top select{width:100%}.row2{display:flex;gap:8px}.row2>div{flex:1;min-width:0}
+.item{background:#fff;border-radius:10px;padding:8px;margin:0 0 8px;border:1px solid #e1e4ee}
+.item .l1{display:flex;gap:6px;align-items:center}.item .l1 .no{flex:none;width:24px;height:24px;border-radius:12px;background:#e0245e;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.item select{flex:1}.item input[type=time]{flex:none;width:112px}.item .nt{width:100%;margin-top:6px}
+.item .ops{display:flex;gap:6px;margin-top:6px}.item .ops button{flex:none}
+button{font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border-radius:8px;border:2px solid #14213d;background:#fff;color:#14213d;cursor:pointer}
+button.pri{background:#14213d;color:#fff}button.gold{background:#f2b84b;border-color:#f2b84b}
+#out{width:100%;height:110px;margin-top:8px;font-size:12px;word-break:break-all}#res{display:none;margin-top:10px}
+.msg{font-size:12px;color:#b00;min-height:1em}a{color:#14213d;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>プランURLメーカー <small style="font-size:12px;color:#667">運営用（公開ページからはリンクしません）</small></h1>
+<p class="sub">入力すると、まちどけいマップの「あなただけのプラン」の専用URLができます。サーバーには何も送りません。</p>
+<div class="top">
+<div class="row2"><div><label for="nm">表示名（例：さくらさん。空ならあなただけのプラン）</label><input id="nm" maxlength="30"></div>
+<div><label for="dt">来園日</label><input id="dt" type="date"></div></div>
+<div class="row2"><div><label for="pk">パーク</label><select id="pk"><option value="land">ランド</option><option value="sea">シー</option></select></div></div>
+<label for="base">マップのURL</label><input id="base" value="https://machidokei.github.io/">
+</div>
+<h2 style="font-size:14px;margin:14px 0 6px">プラン（上から順番に1,2,3…）</h2>
+<div id="items"></div>
+<button id="add" type="button">＋ 行を追加</button>
+<div style="margin-top:14px"><button id="mk" type="button" class="pri">URLを作る</button> <span class="msg" id="msg"></span></div>
+<div id="res"><label for="out">できたURL</label><textarea id="out" readonly></textarea>
+<div style="margin-top:6px"><button id="cp" type="button" class="gold">コピー</button> <span id="cpm" class="msg" style="color:#287"></span></div>
+<p style="margin:10px 0 0">表示確認：<a id="open" target="_blank" rel="noopener">このURLを開く</a></p></div>
+</main>
+<script>
+const RIDES={"land": [{"id": 1, "name": "オムニバス"}, {"id": 2, "name": "ペニーアーケード"}, {"id": 3, "name": "ウエスタンリバー鉄道"}, {"id": 4, "name": "カリブの海賊"}, {"id": 5, "name": "ジャングルクルーズ：ワイルドライフ・エクスペディション"}, {"id": 6, "name": "スイスファミリー・ツリーハウス"}, {"id": 7, "name": "魅惑のチキルーム"}, {"id": 8, "name": "ウエスタンランド・シューティングギャラリー"}, {"id": 9, "name": "カントリーベア・シアター"}, {"id": 10, "name": "蒸気船マークトウェイン号"}, {"id": 11, "name": "トムソーヤ島いかだ"}, {"id": 12, "name": "ビッグサンダー・マウンテン"}, {"id": 13, "name": "スプラッシュ・マウンテン"}, {"id": 14, "name": "ビーバーブラザーズのカヌー探険"}, {"id": 15, "name": "シンデレラのフェアリーテイル・ホール"}, {"id": 16, "name": "キャッスルカルーセル"}, {"id": 17, "name": "白雪姫と七人のこびと"}, {"id": 18, "name": "ピーターパン空の旅"}, {"id": 19, "name": "ピノキオの冒険旅行"}, {"id": 20, "name": "空飛ぶダンボ"}, {"id": 21, "name": "アリスのティーパーティー"}, {"id": 22, "name": "ミッキーのフィルハーマジック"}, {"id": 23, "name": "プーさんのハニーハント"}, {"id": 24, "name": "ホーンテッドマンション"}, {"id": 25, "name": "イッツ・ア・スモールワールド"}, {"id": 26, "name": "美女と野獣“魔法のものがたり”"}, {"id": 27, "name": "ロジャーラビットのカートゥーンスピン"}, {"id": 28, "name": "ミニーの家"}, {"id": 29, "name": "チップとデールのツリーハウス"}, {"id": 30, "name": "ガジェットのゴーコースター"}, {"id": 31, "name": "ドナルドのボート"}, {"id": 32, "name": "グーフィーのペイント＆プレイハウス"}, {"id": 33, "name": "トゥーンパーク"}, {"id": 34, "name": "ベイマックスのハッピーライド"}, {"id": 36, "name": "スター・ツアーズ：ザ・アドベンチャーズ・コンティニュー"}, {"id": 37, "name": "スティッチ・エンカウンター"}, {"id": 38, "name": "モンスターズ・インク“ライド＆ゴーシーク！”"}], "sea": [{"id": 1, "name": "ソアリン：ファンタスティック・フライト"}, {"id": 2, "name": "フォートレス・エクスプロレーション"}, {"id": 3, "name": "ヴェネツィアン・ゴンドラ"}, {"id": 4, "name": "トランジットスチーマーライン（メディテレーニアンハーバー）"}, {"id": 5, "name": "タワー・オブ・テラー"}, {"id": 6, "name": "トイ・ストーリー・マニア！"}, {"id": 7, "name": "タートル・トーク"}, {"id": 8, "name": "エレクトリックレールウェイ（アメリカンウォーターフロント）"}, {"id": 9, "name": "ビッグシティ・ヴィークル"}, {"id": 10, "name": "トランジットスチーマーライン（アメリカンウォーターフロント）"}, {"id": 11, "name": "ニモ＆フレンズ・シーライダー"}, {"id": 12, "name": "エレクトリックレールウェイ（ポートディスカバリー）"}, {"id": 13, "name": "インディ・ジョーンズ・アドベンチャー：クリスタルスカルの魔宮"}, {"id": 14, "name": "レイジングスピリッツ"}, {"id": 15, "name": "トランジットスチーマーライン（ロストリバーデルタ）"}, {"id": 16, "name": "アナとエルサのフローズンジャーニー"}, {"id": 17, "name": "ラプンツェルのランタンフェスティバル"}, {"id": 18, "name": "ピーターパンのネバーランドアドベンチャー"}, {"id": 19, "name": "フェアリー・ティンカーベルのビジーバギー"}, {"id": 20, "name": "ジャスミンのフライングカーペット"}, {"id": 21, "name": "キャラバンカルーセル"}, {"id": 22, "name": "マジックランプシアター"}, {"id": 23, "name": "シンドバッド・ストーリーブック・ヴォヤッジ"}, {"id": 24, "name": "アリエルのプレイグラウンド"}, {"id": 25, "name": "ジャンピン・ジェリーフィッシュ"}, {"id": 26, "name": "スカットルのスクーター"}, {"id": 27, "name": "フランダーのフライングフィッシュコースター"}, {"id": 28, "name": "ブローフィッシュ・バルーンレース"}, {"id": 29, "name": "マーメイドラグーンシアター"}, {"id": 30, "name": "ワールプール"}, {"id": 31, "name": "海底2万マイル"}, {"id": 32, "name": "センター・オブ・ジ・アース"}]};   // {land:[{id,name}],sea:[...]}。id はマップのピン番号（パークごと）
+const $=id=>document.getElementById(id);
+const rows=[];   // {id,time,note}
+function opts(pk,cur){return RIDES[pk].map(r=>`<option value="${r.id}"${String(r.id)===String(cur)?" selected":""}>${r.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</option>`).join("")}
+function render(){const el=$("items");el.textContent="";
+ rows.forEach((r,i)=>{const d=document.createElement("div");d.className="item";
+  d.innerHTML=`<div class="l1"><span class="no">${i+1}</span><select aria-label="アトラクション">${opts($("pk").value,r.id)}</select><input type="time" aria-label="時刻"></div><input class="nt" type="text" maxlength="200" placeholder="メモ（例：開園直後に直行）" aria-label="メモ"><div class="ops"><button type="button" data-a="up">↑</button><button type="button" data-a="down">↓</button><button type="button" data-a="del">削除</button></div>`;
+  const [sel,tm]=[d.querySelector("select"),d.querySelector("input[type=time]")],nt=d.querySelector(".nt");
+  tm.value=r.time;nt.value=r.note;sel.onchange=()=>r.id=sel.value;tm.oninput=()=>r.time=tm.value;nt.oninput=()=>r.note=nt.value;
+  d.querySelector('[data-a=up]').onclick=()=>{if(i>0){[rows[i-1],rows[i]]=[rows[i],rows[i-1]];render()}};
+  d.querySelector('[data-a=down]').onclick=()=>{if(i<rows.length-1){[rows[i+1],rows[i]]=[rows[i],rows[i+1]];render()}};
+  d.querySelector('[data-a=del]').onclick=()=>{rows.splice(i,1);render()};
+  r.id=sel.value;el.appendChild(d)})}
+$("add").onclick=()=>{const last=rows[rows.length-1];rows.push({id:RIDES[$("pk").value][0].id,time:last?last.time:"09:00",note:""});render()};
+$("pk").onchange=()=>{rows.forEach(r=>r.id=RIDES[$("pk").value][0].id);render()};   // パークを変えると施設の一覧が変わるので選び直し
+function b64url(s){const u=new TextEncoder().encode(s);let b="";u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+$("mk").onclick=()=>{const m=$("msg");m.textContent="";
+ if(!/^\d{4}-\d{2}-\d{2}$/.test($("dt").value)){m.textContent="来園日を入れてください";return}
+ if(!rows.length){m.textContent="行を1つ以上追加してください";return}
+ if(rows.some(r=>!/^\d{1,2}:\d{2}$/.test(r.time))){m.textContent="時刻が入っていない行があります";return}
+ const o={v:1,name:$("nm").value.trim(),date:$("dt").value,park:$("pk").value,items:rows.map(r=>({id:String(r.id),time:r.time,note:r.note.trim()}))};
+ if(!o.name)delete o.name;o.items.forEach(x=>{if(!x.note)delete x.note});
+ let base=$("base").value.trim();if(!base){m.textContent="マップのURLを入れてください";return}
+ const u=base.split("#")[0].split("?")[0]+"?plan="+b64url(JSON.stringify(o));
+ $("out").value=u;$("open").href=u;$("res").style.display="block";$("cpm").textContent=""};
+$("cp").onclick=()=>{const t=$("out").value,ok=()=>$("cpm").textContent="コピーしました";
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{$("out").select();document.execCommand("copy")&&ok()});
+ else{$("out").select();document.execCommand("copy")&&ok()}};
+// 初期：サンプルは入れず、空の1行から
+$("add").click();
+</script></body></html>
