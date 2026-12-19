@@ -2,14 +2,19 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b2447"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="まちどけいマップ">
-<meta name="description" content="ディズニーの待ち時間予想を地図で。時間ごとの待ち時間、レストランの営業時間・メニュー、トイレ・喫煙所の場所が分かる非公式の地図です。">
-<title>まちどけいマップ｜ディズニーの待ち時間予想（非公式）</title>
+<meta name="description" content="東京ディズニーランド・シーの待ち時間予想と混雑予想を地図で。1時間ごとの待ち時間、レストランの営業時間・メニュー、トイレ・喫煙所の場所が見られる非公式の地図です。過去の記録からの予想で、毎日答え合わせして的中率も載せています。">
+<title>ディズニー待ち時間予想マップ｜ランド・シーの混雑予想（非公式）まちどけい</title>
+<link rel="canonical" href="https://machidokei.github.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="まちどけいマップ"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ディズニー待ち時間予想マップ｜ランド・シーの混雑予想（非公式）まちどけい"><meta property="og:description" content="東京ディズニーランド・シーの待ち時間予想と混雑予想を地図で。1時間ごとの待ち時間、レストランの営業時間・メニュー、トイレ・喫煙所の場所が見られる非公式の地図です。過去の記録からの予想で、毎日答え合わせして的中率も載せています。">
+<meta property="og:url" content="https://machidokei.github.io/"><meta property="og:image" content="https://machidokei.github.io/ogp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ディズニー待ち時間予想マップ｜ランド・シーの混雑予想（非公式）まちどけい"><meta name="twitter:description" content="東京ディズニーランド・シーの待ち時間予想と混雑予想を地図で。1時間ごとの待ち時間、レストランの営業時間・メニュー、トイレ・喫煙所の場所が見られる非公式の地図です。過去の記録からの予想で、毎日答え合わせして的中率も載せています。"><meta name="twitter:image" content="https://machidokei.github.io/ogp.png">
 <meta name="claude:search" content="東京ディズニーランドとシーの非公式マップ。地図のピンに時間ごとの待ち時間予想が出て、時間のつまみで変わる。レストランの営業時間・メニュー、ショップ、トイレ、喫煙所の場所も押して見られる。テーマパークの混雑マップ・待ち時間マップ。">
 <style>
 :root{--navy:#14213d;--gold:#f2b84b;--cream:#fff8ec;--ink:#1d2433;--g:#2fa36b;--y:#e8b11c;--r:#d9534f;--food:#f08a24;--shop:#8a5cd0}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans",sans-serif;background:var(--cream);color:var(--ink)}
 header{background:var(--navy);color:#fff;padding:8px 12px 7px;text-align:center}
-header h1{margin:0;font-size:18px;letter-spacing:.06em}header h1 small{font-size:11px;font-weight:400;opacity:.8;letter-spacing:0;margin-left:6px}header .pitch{font-size:11.5px;opacity:1;color:var(--gold);font-weight:700;margin:2px 0 0;line-height:1.45}header p{margin:2px 0 0;font-size:12px;opacity:.8}
+header h1{margin:0;font-size:18px;letter-spacing:.06em}header h1 small{display:block;font-size:11.5px;font-weight:400;opacity:.85;letter-spacing:0;margin:2px 0 0}header .pitch{font-size:11.5px;opacity:1;color:var(--gold);font-weight:700;margin:2px 0 0;line-height:1.45}header p{margin:2px 0 0;font-size:12px;opacity:.8}
 main{max-width:640px;margin:0 auto;padding:8px 10px 200px}
 .tabs{display:flex;gap:8px}.tabs button{flex:1;padding:7px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;font-weight:700;font-size:15px}
 .tabs button.on{background:var(--navy);color:#fff}.tabs button.find{flex:none;padding:7px 12px;border-color:var(--gold);background:var(--gold)}
@@ -56,6 +61,7 @@ html{scroll-behavior:smooth}
 .pin.food{width:12px;height:12px;border-radius:3px;background:var(--food);border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(20,33,61,.6),0 1px 3px rgba(0,0,0,.35);z-index:2}
 .pin.shop{width:12px;height:12px;border-radius:3px;background:var(--shop);border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(20,33,61,.6),0 1px 3px rgba(0,0,0,.35);z-index:2}
 .alb.hide{display:none}.alb{position:absolute;transform:translate(-50%,-50%);font-size:8.5px;font-weight:800;color:#fff;padding:1px 5px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:1;opacity:.88}
+.more{margin:6px 2px 2px;font-size:12.5px;text-align:center}.more a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 8px}
 .areas-key{display:flex;flex-wrap:wrap;gap:4px 10px;margin:8px 2px 4px;font-size:12px;color:#445}.areas-key{align-items:center}.areas-key b{font-size:11px;color:#667}.areas-key span{white-space:nowrap;color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:10px}.areas-key i{display:inline-block;width:12px;height:12px;border:2.5px solid;border-radius:3px;vertical-align:-2px;margin-right:3px}
 .pin.show{width:24px;height:24px;border-radius:50%;background:#efe6ff;border:2px solid #7a3fc4;font-size:13px;z-index:4}
 .shw{background:#fff;border-radius:10px;padding:7px 10px;margin:0 0 6px;border:1px solid #e3dcf2}.shw b{font-size:13px;color:var(--ink)}.tg{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin:2px 4px 0 0;color:#fff}
@@ -133,7 +139,7 @@ html{scroll-behavior:smooth}
 .list button.ride{display:inline-flex;gap:6px;align-items:center}.list button .w{white-space:nowrap;font-weight:800;color:#fff;border-radius:9px;padding:0 6px;font-size:12px}
 .list button.closed{opacity:.5}
 .lbl{position:absolute;transform:translate(9px,-50%);font-size:14px;font-weight:700;color:#3a2a10;white-space:nowrap;pointer-events:none;z-index:6;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff}
-.lbl.left{transform:translate(calc(-100% - 9px),-50%)}.lbl.up{transform:translate(-50%,calc(-100% - 8px))}.lbl.dn{transform:translate(-50%,8px)}.lbl.hide{display:none}
+.lbl[data-sel="1"]{white-space:normal;width:max-content;max-width:62%;line-height:1.25}.lbl.left{transform:translate(calc(-100% - 9px),-50%)}.lbl.up{transform:translate(-50%,calc(-100% - 8px))}.lbl.dn{transform:translate(-50%,8px)}.lbl.hide{display:none}
 .list{margin:8px 2px 0;font-size:12px;color:#556}.list b{display:block;margin-bottom:4px}.list button{margin:0 4px 5px 0;padding:4px 8px;border-radius:8px;border:1px solid #dcd3c0;background:#fff;font-size:12px;color:var(--ink)}.list button.on{background:var(--gold);border-color:var(--gold);font-weight:700}
 .legend{font-size:12px;color:#556;margin:6px 2px;line-height:1.8}
 .legend span{white-space:nowrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
@@ -176,7 +182,7 @@ footer{font-size:11px;color:#667;line-height:1.7;margin-top:12px}footer a{color:
 .pl-m{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}.pl-m b{display:block;font-size:14px}.pl-m small{display:block;color:#445;font-size:12px}
 .pl-w{flex:none;min-width:52px;text-align:center;font-size:12px;font-weight:800;border-radius:8px;padding:3px 4px;color:#fff;background:#aab}
 </style></head><body>
-<header><h1>🕒 まちどけいマップ<small>非公式の地図です</small></h1><p class="pitch">1時間ごとの待ち時間予想を、地図でひと目で。毎日答え合わせして、的中率も公開しています</p></header>
+<header><h1>🕒 まちどけいマップ<small>ディズニー待ち時間予想（非公式）</small></h1><p class="pitch">ランド・シーの待ち時間と混雑の予想を、地図でひと目で。毎日答え合わせして、的中率も公開しています</p></header>
 <nav id="pnav" aria-label="ページ内ナビ"><div class="pn-in"><a href="#sec-map" data-t="sec-map">地図</a><a href="#stay" data-t="stay">ホテル</a><a href="#favs" data-t="favs">お気に入り</a><a href="#checklist" data-t="checklist">持ち物チェック</a><a href="#gear" data-t="gear">おすすめ持ち物</a><a href="#souvenir" data-t="souvenir">お土産リスト</a></div></nav>
 <div class="planbar" id="planbar" style="display:none"></div>
 <main>
@@ -199,6 +205,7 @@ footer{font-size:11px;color:#667;line-height:1.7;margin-top:12px}footer a{color:
 <button class="snote" id="snote" style="display:none"></button></div>
 <div class="ctl"><button id="zin" aria-label="拡大する">＋</button><span class="zlab" id="zlab" aria-live="polite">1.0x</span><button id="zout" aria-label="縮小する">－</button><button id="zall" class="all" aria-label="地図全体を表示">全体</button><span class="mhint" id="mhint">2本指で<br>拡大<br>指で<br>動かす</span></div></div>
 <div class="areas-key" id="akey"></div>
+<p class="more"><a href="https://machidokei.github.io/links/">1週間分の予想と回り方はこちら ›</a></p>
 <div class="day" id="day"></div><div class="dnote" id="dnote"></div>
 <div class="acc" id="acc"></div>
 <div class="wx" id="wx"></div>
@@ -522,10 +529,14 @@ $("zin").onclick=()=>setZ(Z*1.6,null,null,1);$("zout").onclick=()=>setZ(Z/1.6,nu
  sc.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();setZ(Z*Math.exp(-e.deltaY/200),e.clientX,e.clientY)}},{passive:false});
  sc.addEventListener("pointerdown",e=>{moved=false;if(e.pointerType==="mouse"&&e.button===0&&Z>1.001){drag={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};moved=false}});
  addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;sc.classList.add("drag")}
-  sc.scrollLeft=drag.l-dx;sc.scrollTop=drag.t-dy});
+  sc.scrollLeft=Math.max(0,Math.min(sc.scrollWidth-sc.clientWidth,drag.l-dx));sc.scrollTop=Math.max(0,Math.min(sc.scrollHeight-sc.clientHeight,drag.t-dy))});
  addEventListener("pointerup",()=>{drag=null;sc.classList.remove("drag")});
  sc.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
-addEventListener("resize",()=>{sizeMap();fit()});
+// 端の矢印の近くの空き地をタップすると、その向きに地図を動かす
+$("scr").addEventListener("click",e=>{if(Z<=1.001||e.target.closest(".pin,.snote"))return;const sc=$("scr"),r=sc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=24,s=.6;
+ if(x<k&&sc.scrollLeft>2)sc.scrollBy({left:-sc.clientWidth*s,behavior:"smooth"});else if(x>r.width-k&&sc.scrollLeft<sc.scrollWidth-sc.clientWidth-2)sc.scrollBy({left:sc.clientWidth*s,behavior:"smooth"});
+ else if(y<k&&sc.scrollTop>2)sc.scrollBy({top:-sc.clientHeight*s,behavior:"smooth"});else if(y>r.height-k&&sc.scrollTop<sc.scrollHeight-sc.clientHeight-2)sc.scrollBy({top:sc.clientHeight*s,behavior:"smooth"})});
+addEventListener("resize",()=>{sizeMap();fit();edges()});
 function draw(){
  sizeMap();const m=$("map");m.innerHTML="";m.style.aspectRatio="1 / "+D.aspect[park];
  if(BASE[park])m.innerHTML=BASE[park];
@@ -672,12 +683,14 @@ function fit(){declutter();const M=$("map").getBoundingClientRect(),L=[...docume
  const pins=[...document.querySelectorAll("#map .pin:not(.off)")].map(b=>b.getBoundingClientRect()),box=[];
  // 右・左・上・下の順に置いてみる。名前どうしは重ねない。ピンにかぶらない場所を先に探し、無ければピンの上に重ねてもよい
  L.sort((a,b)=>(b.dataset.sel?1:0)-(a.dataset.sel?1:0));
- L.forEach(l=>{let done=false;const cl=l.classList.contains("closed");
+ L.forEach(l=>{l.style.marginLeft=l.style.marginTop="";let done=false;const cl=l.classList.contains("closed");
   const must=!!l.dataset.sel;
   for(const strict of must?[true,false]:[true]){for(const c of ["","left","up","dn"]){
    l.className="lbl"+(c?" "+c:"")+(cl?" closed":"");const r=l.getBoundingClientRect();
    if(out(r)||box.some(q=>ov(q,r))||(strict&&pins.some(q=>ov(q,r))))continue;box.push(r);done=true;break}if(done)break}
-  if(!done&&must){l.className="lbl"+(cl?" closed":"");box.push(l.getBoundingClientRect());done=true}
+  if(!done&&must){l.className="lbl"+(cl?" closed":"");done=true}
+  if(must&&done){const r=l.getBoundingClientRect();let dx=0,dy=0;if(r.right>M.right-2)dx=M.right-2-r.right;if(r.left+dx<M.left+2)dx=M.left+2-r.left;if(r.bottom>M.bottom-2)dy=M.bottom-2-r.bottom;if(r.top+dy<M.top+2)dy=M.top+2-r.top;
+   if(dx||dy){l.style.marginLeft=dx+"px";l.style.marginTop=dy+"px"}box.push(l.getBoundingClientRect())}
   if(!done)l.className="lbl hide"})}
 function show(p){
  let h=`<h2>${p.name}</h2>`;

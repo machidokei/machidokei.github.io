@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /p/
+Disallow: /plan-maker.html
+
+Sitemap: https://machidokei.github.io/sitemap.xml
