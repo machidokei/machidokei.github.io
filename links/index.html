@@ -34,10 +34,19 @@ footer a{color:inherit}
 <header><h1>🕒 まちどけい</h1><p>ディズニー待ち時間予想・混雑予想（非公式）</p></header>
 <main>
 <a class="btn main" href="/"><b>まちどけいマップ</b><span>ランド・シーの待ち時間予想を地図で見る</span></a>
-<a class="btn" href="https://note.com/machidokei_tdr/m/m528f378804af" rel="noopener"><b>週間予想（note）</b><span>月〜日の7日分の混雑予想と待ち時間の目安</span></a>
-<!-- 年末版ここから（年末が終わったら、ここから「年末版ここまで」までを消す。2027/1/1 0時（日本時間）に自動でも隠れる） -->
-<a class="btn" id="yearend-btn" href="https://note.com/machidokei_tdr/m/m44318cee32ed" rel="noopener"><b>週間予想 年末版（12/21〜27）</b><span>12/20号と「真冬の回り方」をまとめたマガジン</span></a>
-<script>if(Date.now()>=Date.parse("2027-01-01T00:00:00+09:00")){var e=document.getElementById("yearend-btn");if(e)e.remove();}</script>
+<a class="btn" href="https://note.com/machidokei_tdr/m/m528f378804af" rel="noopener"><b>週間予想 2027年1月分（note）</b><span id="jan-txt">1/4〜1/31の週間予想をまとめるマガジン。週間予想が入るのは1/3号からで、今入っているのは「真冬の回り方」の1本です</span></a>
+<script>if(Date.now()>=Date.parse("2027-01-03T00:00:00+09:00"))document.getElementById("jan-txt").textContent="1/4〜1/31の週間予想をまとめるマガジン。1/3号から順に追加します。「真冬の回り方」も入っています";</script>
+<!-- 年末版ここから（2027/1/4 を過ぎたら「年末版ここまで」まで消してよい）。
+  年末版：2026/12/28 0時（日本時間）から出ない。
+  無料特別版（12/28〜1/3）：公開したら下の SPECIAL_URL の "" の中に記事のURLを入れるだけで出る。2027/1/4 0時に自動で消える -->
+<a class="btn" id="yearend-btn" style="display:none" href="https://note.com/machidokei_tdr/m/m44318cee32ed" rel="noopener"><b>週間予想 年末版（12/21〜27）</b><span>12/20号と「真冬の回り方」をまとめたマガジン</span></a>
+<a class="btn" id="special-btn" style="display:none" rel="noopener"><b>年末年始特別版（12/28〜1/3・無料）</b><span>待ち時間の目安の幅と、空きやすい時間帯（note）</span></a>
+<script>(function(){
+var SPECIAL_URL="";
+var t=Date.now(),g=function(i){return document.getElementById(i)};
+if(t<Date.parse("2026-12-28T00:00:00+09:00"))g("yearend-btn").style.display="";
+if(SPECIAL_URL&&t<Date.parse("2027-01-04T00:00:00+09:00")){g("special-btn").href=SPECIAL_URL;g("special-btn").style.display="";}
+})();</script>
 <!-- 年末版ここまで -->
 <a class="btn" href="https://coconala.com/services/4583076" rel="noopener"><b>あなただけの回り方プラン（ココナラ）</b><span>希望に合わせた回り方をつくります</span></a>
 <aside class="voice"><h2>プランを使った方の声</h2>
